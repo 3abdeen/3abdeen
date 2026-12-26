@@ -1,6 +1,15 @@
 <h1 align="center">Hi 👋, I'm Ahmed Abdeen</h1>
 <h3 align="center">.NET Technical Lead and Solutions Architect</h3>
-<p align="center">See my work: <a href="https://3abdeen.github.io/3abdeen/">3abdeen.github.io/3abdeen</a></p>
+<p align="center"><a href="https://3abdeen.github.io/3abdeen/"><img src="preview.webp" alt="Moving preview of Ahmed Abdeen's portfolio: from his code editor to the places his systems run" width="100%"></a></p>
+
+<h3 align="left">Systems I built:</h3>
+
+- **Field inspections, UAE government platform.** Assigning a visit went from 3 minutes to 30 ms. Used by 40 inspectors and 20 field vehicles.
+- **Project office, Riyadh Region Municipality.** One of six systems I led for the municipality.
+- **Engineering offices, Madinah Region Municipality.** Independent microservices on Kafka, watched live.
+- **Rawafd Najd, Saudi Arabia.** Recruitment software for 25 offices and more than 2,000 users.
+- **Ako Sayara, Iraq.** A marketplace to buy, sell and rent cars, with AI features.
+- **ICare.** Eligibility, pre-authorization and claims for healthcare providers in one portal.
 
 <p align="center"> <img src="https://komarev.com/ghpvc/?username=3abdeen&label=Profile%20views&color=0e75b6&style=flat" alt="3abdeen" /> </p>
 
