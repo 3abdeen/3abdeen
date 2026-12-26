@@ -1,5 +1,6 @@
 <h1 align="center">Hi 👋, I'm Ahmed Abdeen</h1>
-<h3 align="center">.Net Developer</h3>
+<h3 align="center">.NET Technical Lead and Solutions Architect</h3>
+<p align="center">See my work: <a href="https://3abdeen.github.io/3abdeen/">3abdeen.github.io/3abdeen</a></p>
 
 <p align="center"> <img src="https://komarev.com/ghpvc/?username=3abdeen&label=Profile%20views&color=0e75b6&style=flat" alt="3abdeen" /> </p>
 
