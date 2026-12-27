@@ -124,3 +124,7 @@ pb.onclick=()=>{if(done&&!paused){done=false;pos=0;scrollTo({top:0,behavior:'ins
 requestAnimationFrame(t=>{last=t;tour(t)});
 size();
 }
+
+// Public view counter: one count per page load, live page only. If the service is down, the line stays empty.
+if(location.hostname=='3abdeen.github.io')fetch('https://abacus.jasoncameron.dev/hit/3abdeen.github.io/portfolio',{cache:'no-store'})
+  .then(r=>r.ok?r.json():0).then(d=>{if(d&&d.value>0)document.getElementById('views').textContent=`Page views: ${d.value.toLocaleString('en')}`}).catch(()=>{});
