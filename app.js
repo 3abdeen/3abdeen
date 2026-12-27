@@ -132,6 +132,8 @@ requestAnimationFrame(t=>{last=t;tour(t)});
 size();
 }
 
-// Public view counter: one count per page load, live page only. If the service is down, the line stays empty.
-if(location.hostname=='3abdeen.github.io')fetch('https://abacus.jasoncameron.dev/hit/3abdeen.github.io/portfolio',{cache:'no-store'})
-  .then(r=>r.ok?r.json():0).then(d=>{if(d&&d.value>0)document.getElementById('views').textContent=`Page views: ${d.value.toLocaleString('en')}`}).catch(()=>{});
+// Public visitor counter, live page only. Each browser adds one, once: a mark kept in it says it was counted, and from then on it only
+// reads the number. So do automated browsers, and browsers that keep no storage. If the service is down, the line stays empty.
+if(location.hostname=='3abdeen.github.io'){const K='portfolio-visitor-counted';let add=false;try{add=!navigator.webdriver&&!localStorage.getItem(K);if(add){localStorage.setItem(K+'-try','1');localStorage.removeItem(K+'-try')}}catch{add=false}
+fetch(`https://abacus.jasoncameron.dev/${add?'hit':'get'}/3abdeen.github.io/portfolio-visitors`,{cache:'no-store'})
+  .then(r=>r.ok?r.json():0).then(d=>{if(!d||!(d.value>0))return;if(add)try{localStorage.setItem(K,'1')}catch{}document.getElementById('views').textContent=`Visitors: ${d.value.toLocaleString('en')}`}).catch(()=>{})}
