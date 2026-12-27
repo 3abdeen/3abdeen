@@ -22,6 +22,8 @@ section{height:calc(var(--h,250)*1vh)}
 .big{gap:28px 7vw;margin-top:34px}.big div{font-size:18px;max-width:none}.big b{font-size:clamp(62px,10vw,150px);color:var(--hot)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px;max-width:980px}.two p{margin-top:8px}
 dl{margin-top:26px}dl div{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:11px 0;border-top:1px solid #fff3}dt{font-weight:650}dd{color:var(--soft)}
+/* the way into the projects page */
+.wall{display:block;position:relative;margin-top:30px;border-radius:12px;overflow:hidden;text-decoration:none}.wall img{display:block;width:100%;height:clamp(110px,30vh,320px);object-fit:cover;transition:transform .5s}.wall:hover img{transform:scale(1.03)}.wall b{position:absolute;left:18px;bottom:18px;background:var(--hot);color:#1c0a02;font-size:clamp(17px,1.5vw,22px);font-weight:650;padding:11px 18px;border-radius:8px}
 /* caption band under the editor windows */
 .band .pin{display:block;padding:0}.band .t{position:absolute;left:0;right:0;bottom:0;max-width:none;height:var(--cap);background:var(--bg);padding:24px max(16px,4.6vw);display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}.band .t p{margin:0}
 :root{--cap:190px}
@@ -62,4 +64,5 @@ footer{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-di
 [data-l=numbers]::after,[data-l=platforms]::after,[data-l=skills]::after{background:linear-gradient(#0e0b0bb0,#0e0b0b70 110px),linear-gradient(0deg,#0e0b0bf5 20%,#0e0b0bc0 70%,#0e0b0b60)}[data-l=icare] .m{object-position:56% 50%!important}.facts{gap:10px 26px}.facts b{font-size:34px}.big{gap:18px}.big b{font-size:76px}.w+p{margin-top:8px}.k{margin-top:12px!important;font-size:14.5px}.t>h1+p,.t>h2+p{margin-top:12px}
 .band .t{grid-template-columns:1fr;gap:8px;padding:18px 16px;align-content:center}.band h2{font-size:29px}.tree{display:none}.out{height:84px}.ln::before{width:34px;padding-right:12px}.bar span:nth-child(n+5){display:none}.op{width:96px}.plan{height:158px}
 .two{grid-template-columns:1fr;gap:20px}dl{margin-top:14px}dl div{grid-template-columns:1fr;gap:0;padding:8px 0;font-size:15px;line-height:1.35}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.wall img{transition:none}}
+@media(max-width:480px){nav a[href="#inspections"]{display:none}}
