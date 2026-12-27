@@ -53,6 +53,13 @@ const act={code(p){typeCs(mix(.28,1,range(p,0,.72)));const b=p>.78?1:0;if(b!=bui
 sql(p){typeSq(mix(.2,1,range(p,0,.6)));const f=p>.66?1:0;if(f!=fast){fast=f;$('#scan').className='op '+(f?'good':'bad');$('#scan span').textContent=f?'Index seek, dbo.Visits':'Table scan, dbo.Visits';$('#pipe').style.setProperty('--w',f?'2px':'14px');$('#time').className='sf'+(f?' fast':'');$('#time span').textContent=f?'Query executed successfully':'Before the index'}
   $('#time b').textContent=f?'< 1 ms':mix(0,4.1,range(p,0,.6)).toFixed(1)+' s'}};
 
+// Projects: the scroll position picks the app; its recording plays and the next one is fetched
+const PJ=$$('.pl li'),PV=$$('.show video:not(.ph)'),PH=$$('.show .ph');let pj=-1;
+const clip=(v,on,near)=>{if(near&&!v.src&&!still){v.preload='auto';v.src=`projects/media/${v.dataset.k}.mp4`}v.classList.toggle('on',on);if(on&&!paused){if(v.src&&v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()};
+const clips=i=>{PV.forEach((v,k)=>clip(v,k==i,k==i||k==i+1));PH.forEach(v=>clip(v,v.dataset.of==i,v.dataset.of==i||v.dataset.of==i+1))};
+act.projects=p=>{const i=Math.min(PJ.length-1,Math.floor(p*PJ.length));if(i!=pj){pj=i;PJ.forEach((e,k)=>{e.classList.toggle('on',k==i);e.firstChild.setAttribute('aria-expanded',k==i)});if(PV[i].src)PV[i].currentTime=0}clips(i)};
+PJ.forEach((e,i)=>e.firstChild.onclick=()=>{const s=S.find(s=>s.id=='projects');y=pos=s.top+(i+.04)/PJ.length*(s.h-H);scrollTo({top:y,behavior:'instant'});draw()});
+
 // App screens: illustrations with sample data
 const row=(n,a,b,s,c='',x='')=>`<div class="r ${x}">${n?`<span class="n">${n}</span>`:'<span></span>'}<span>${a}<small>${b}</small></span><span class="st ${c}">${s}</span></div>`;
 const bar=(t,a,w,d,x='')=>`<div class="g ${x}"><span>${t}</span><div><i style="left:${a}%;width:${w}%"><b style="width:${d}%"></b></i></div></div>`;
@@ -77,7 +84,7 @@ function draw(){
   S.forEach((s,i)=>{
     const into=i?range(y,s.top-H,s.top):1,next=S[i+1],out=next?range(y,next.top-H,next.top):0,on=into>0&&out<1,end=next?0:range(y,s.top+s.h-H,s.top+s.h-H*.55);
     const near=y>s.top-H*2.2&&y<s.top+s.h+H;if(near)load(s);if(near&&s.m?.dataset.src){s.m.src=s.m.dataset.src;delete s.m.dataset.src}
-    s.layer.style.visibility=on?'visible':'hidden';play(s,on);if(!on)return;
+    s.layer.style.visibility=on?'visible':'hidden';play(s,on);if(!on){if(s.id=='projects')clips(-2);return}
     const p=range(y,s.top,s.top+s.h-H);act[s.id]?.(p);
     // text of the leaving scene goes before the arriving one shows
     s.pin.style.opacity=i&&into<1?range(into,.55,.95):1-Math.max(range(out,.05,.5),end);
@@ -98,7 +105,7 @@ document.fonts?.ready.then(size);
 
 // The page plays by itself: each scene stays until its clip ends, then the next one opens.
 // Touch, wheel or keys hand control to the visitor; it goes on after a few quiet seconds.
-const STAY={top:5,code:11,sql:11,numbers:6,platforms:8,skills:11},CUT=2.2,QUIET=4000;
+const STAY={top:5,code:11,sql:11,numbers:6,projects:45,platforms:8,skills:11},CUT=2.2,QUIET=4000;
 let quietUntil=0,held=false,done=false,last=0,pos=scrollY;
 const touring=()=>!paused&&!done&&!held&&performance.now()>quietUntil;
 const end=()=>document.documentElement.scrollHeight-innerHeight;
