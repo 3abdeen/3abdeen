@@ -11,6 +11,8 @@
 - **Ako Sayara, Iraq.** A marketplace to buy, sell and rent cars, with AI features.
 - **ICare.** Eligibility, pre-authorization and claims for healthcare providers in one portal.
 
+**[See all 29 of my projects](https://3abdeen.github.io/3abdeen/projects/)**, with recordings of the apps running.
+
 <p align="center"> <img src="https://komarev.com/ghpvc/?username=3abdeen&label=Profile%20views&color=0e75b6&style=flat" alt="3abdeen" /> </p>
 
 <h3 align="left">Connect with me:</h3>
